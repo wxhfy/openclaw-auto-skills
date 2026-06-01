@@ -85,6 +85,20 @@ openclaw skills test file-create
 3. **程序性记忆**: 成功流程的可复用记录
 4. **持续优化**: 根据使用情况不断改进
 
+### 技能提取器
+
+`skill-extractor/` - 自动从程序性记忆和执行日志中提取可复用技能
+
+**提取规则**:
+- 同类操作出现 ≥3 次 → 标记为候选
+- 操作成功率 ≥80% → 推荐提取
+- 用户明确请求 → 立即提取
+
+**工作流程**:
+```
+执行日志 → 模式识别 → 候选筛选 → 技能生成 → 人工确认
+```
+
 ### 使用方法
 
 ```bash
@@ -108,6 +122,8 @@ openclaw-auto-skills/
 │   ├── file-create/            # 文件创建优化
 │   ├── file-read/              # 文件读取优化
 │   └── web-search/             # 网页搜索优化
+├── skill-extractor/            # 技能提取器
+│   └── PROCEDURE.md            # 提取流程文档
 ├── auto_evolution.py           # 自动进化主脚本
 ├── extract_skills.py           # 技能提取脚本
 ├── intelligent_analyzer.py     # 智能分析器
